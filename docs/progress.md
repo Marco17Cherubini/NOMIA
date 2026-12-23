@@ -2,7 +2,7 @@
 
 The only place that records status and evidence. Last updated: 2026-12-23.
 
-**Phase 2, technical feasibility, is in progress.** Phases 0 and 1 are complete except for CI, which has never run.
+**Phase 2, technical feasibility, is in progress.** Phases 0 and 1 are complete.
 
 Statuses: **PLANNED** · **IN PROGRESS** · **IMPLEMENTED — UNVERIFIED** (code exists, evidence missing) · **BLOCKED** ·
 **VERIFIED** (the stated check was run and passed on the stated platform) · **DEFERRED**.
@@ -32,9 +32,10 @@ Requirements not listed are PLANNED. "JVM" uses SQLCipher-compatible encryption,
 | N08 | No network permission in the application | Release package inspected | Android | Passed | IN PROGRESS: other surfaces planned |
 | N09, N10 | Labels, touch targets, large text, light and dark themes | `WorkspaceScreenTest`; rendered screens reviewed | JVM | Passed | IN PROGRESS: no screen reader test |
 | N12 | Android application from shared code | Debug and release built; release started | Android emulator | Passed | VERIFIED |
-| N12 | iOS application from shared code | All shared modules compiled for iOS | Linux | Compiles; not linked, not run | BLOCKED: needs macOS |
+| N12 | Domain rules, file encryption and backup container work on iOS | The 42 tests in `commonTest` of seven modules | iOS simulator (CI) | Passed | VERIFIED |
+| N12 | iOS application from shared code | `shared/app` and `shared/data` compiled for iOS | Linux, macOS (CI) | Compiles; no application, no iOS tests | IN PROGRESS |
 | E01, E02 | Marked prompts detected and archived once | `scripts/tests`; marked and unmarked prompt in new sessions | Python, Claude Code | Passed | VERIFIED |
-| E03 | CI with least privilege | — | GitHub Actions | Never executed | IMPLEMENTED — UNVERIFIED |
+| E03 | CI with least privilege | All four jobs on [pull request 1](https://github.com/Marco17Cherubini/NOMIA/pull/1), commit `8fd2335` | GitHub Actions | Passed; the iOS job on its second attempt, because no macOS runner was free | VERIFIED |
 
 ### Acceptance scenarios
 
@@ -62,10 +63,9 @@ scenario. A05–A12 are PLANNED.
 
 | Blocker | Consequence | Needed |
 |---|---|---|
-| No macOS machine in the development environment | iOS linking, Keychain and simulator tests | A Mac, or CI on macOS after the first push |
+| No macOS machine in the development environment | iOS work can be checked only through CI; Keychain needs a hosting application | A Mac for efficient work and for devices |
 
 ## Next action
 
-1. Run CI once. Its macOS job is the first chance to execute the shared tests on an iOS simulator.
-2. Create the iOS application with SQLCipher linked, and repeat the encrypted storage tests there. This closes phase 2.
-3. Continue with phase 3: application lock, backup flow with files, and Keystore hardening.
+1. Create the iOS application with SQLCipher linked, and repeat the encrypted storage tests there. This closes phase 2.
+2. Continue with phase 3: application lock, backup flow with files, and Keystore hardening.

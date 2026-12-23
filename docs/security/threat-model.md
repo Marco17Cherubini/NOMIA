@@ -38,7 +38,7 @@ Status: **V** verified by tests on the JVM or where stated, **C** implemented bu
 | Unauthorized communication | No network code; the Android release package requests no network permission | V (Android package) | — |
 | Supply chain | Pinned versions, wrapper checksum, pinned CI actions, few dependencies | Partly | No dependency verification file or vulnerability scan yet |
 | Data copied by platform backups | Android backup and device transfer disabled; key and attachments also in the excluded directory | C | Vendor tools that ignore the setting |
-| Secrets in the public repository | Ignore rules, secret scan in CI, prompt scan | Scan of prompts V, CI P | New secret formats |
+| Secrets in the public repository | Ignore rules, secret scan in CI, prompt scan | V (prompts and history) | New secret formats |
 
 ## Deleted data
 

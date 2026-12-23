@@ -8,7 +8,7 @@
 | Process tooling | Prompt archive and hook | `scripts/tests` | Python |
 | Interface | Behaviour of the shared screens, including failures and large text | `shared/app/src/jvmTest` | JVM |
 | Device | Real SQLCipher and Android Keystore | `androidApp/src/androidTest` | Android emulator or device |
-| iOS device | Keychain, CryptoKit, SQLCipher on iOS | Planned with the iOS application | Simulator, devices |
+| iOS device | Keychain and SQLCipher on iOS | Planned with the iOS application | Simulator, devices |
 
 ## Rules
 
@@ -19,4 +19,5 @@
 - For security and consistency rules, break the implementation once and check that a test fails.
 
 The JVM tests use SQLite3 Multiple Ciphers in SQLCipher 4 mode and the JDK's cryptography. They do not prove that
-SQLCipher, Keystore, Keychain or CryptoKit are integrated correctly; only the device tests do.
+SQLCipher, Keystore or Keychain are integrated correctly; only the device tests do. CryptoKit is exercised by the
+shared tests on the iOS simulator.

@@ -32,7 +32,8 @@ Requirements have stable identifiers in the [specification](docs/requirements/sp
 ## Platforms
 
 - **Android 8.0 (API 26) or newer.** The application builds and starts.
-- **iOS.** Shared code compiles for iOS. The application project does not exist yet and nothing has run on iOS.
+- **iOS.** Shared rules, file encryption and the backup format are tested on the iOS simulator. The application project
+  does not exist yet; the database and the Keychain have not run on iOS.
 
 ## Architecture
 

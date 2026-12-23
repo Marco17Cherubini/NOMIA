@@ -68,7 +68,7 @@ See [docs/security/threat-model.md](docs/security/threat-model.md).
 ./gradlew :androidApp:assembleDebug :androidApp:lintDebug   # needs ANDROID_HOME
 ./gradlew :androidApp:connectedDebugAndroidTest     # SQLCipher and Keystore; needs a device or emulator
 ./gradlew compileKotlinIosArm64                     # iOS type check, works on Linux
-./gradlew iosSimulatorArm64Test                     # needs macOS; not run yet
+./gradlew iosSimulatorArm64Test                     # needs macOS; runs in CI
 python3 -m unittest discover -s scripts/tests       # prompt archive and hook
 python3 scripts/prompt_archive.py check
 ```
