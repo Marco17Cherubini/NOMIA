@@ -1,0 +1,30 @@
+# Build output
+.gradle/
+.kotlin/
+build/
+*.klib
+
+# Local configuration and secrets
+local.properties
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+.env*
+.claude/settings.local.json
+
+# IDE and operating system
+.idea/
+*.iml
+.DS_Store
+xcuserdata/
+__pycache__/
+
+# Application data must never be committed
+*.db
+*.db-wal
+*.db-shm
+*.nomiabackup
+Prompts/.lock
+# Released database schemas are the reference for migration checks.
+!shared/data/src/commonMain/sqldelight/databases/*.db
