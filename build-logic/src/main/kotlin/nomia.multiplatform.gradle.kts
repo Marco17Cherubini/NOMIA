@@ -40,7 +40,8 @@ val allowedDependencies =
         else -> null
     }
 if (allowedDependencies != null) {
-    configurations.configureEach {
+    // On macOS the Kotlin plugin lists every project in its Swift package metadata; no code is compiled against it.
+    configurations.matching { !it.name.startsWith("swiftPMDependencies") }.configureEach {
         dependencies.withType<ProjectDependency>().configureEach {
             val target = path
             check(target == project.path || allowedDependencies.any(target::startsWith)) {
