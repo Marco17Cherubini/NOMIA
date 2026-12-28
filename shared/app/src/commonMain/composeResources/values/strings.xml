@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">NOMIA</string>
+    <string name="add_module">Add module</string>
+    <string name="add_module_title">Add a module</string>
+    <string name="health_template_description">Household medicine inventory with quantities and expiry dates</string>
+    <string name="module_options">Options for %1$s</string>
+    <string name="rename">Rename</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="save">Save</string>
+    <string name="rename_title">Rename module</string>
+    <string name="module_name">Name</string>
+    <string name="delete_title">Delete %1$s?</string>
+    <string name="delete_explanation">The module disappears from your Workspace. You can add it again with the plus button.</string>
+    <string name="workspace_full">All %1$d module places are in use. Delete a module to free one.</string>
+    <string name="workspace_complete">Every available module is already in your Workspace.</string>
+    <string name="change_failed">The change could not be saved. Nothing was modified.</string>
+    <string name="load_failed">Your data could not be opened. It has not been changed.</string>
+    <string name="retry">Try again</string>
+    <string name="loading">Opening your Workspace</string>
+</resources>

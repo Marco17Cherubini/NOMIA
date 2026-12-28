@@ -1,0 +1,79 @@
+CREATE TABLE grocery_purchase (
+    id TEXT NOT NULL PRIMARY KEY,
+    purchased_on TEXT NOT NULL,
+    currency TEXT NOT NULL CHECK (length(currency) = 3)
+);
+
+CREATE INDEX grocery_purchase_date ON grocery_purchase (purchased_on);
+
+CREATE TABLE grocery_purchase_item (
+    id TEXT NOT NULL PRIMARY KEY,
+    purchase_id TEXT NOT NULL REFERENCES grocery_purchase (id) ON DELETE CASCADE,
+    position INTEGER NOT NULL,
+    product_name TEXT NOT NULL,
+    quantity_thousandths INTEGER NOT NULL CHECK (quantity_thousandths > 0),
+    unit TEXT NOT NULL,
+    price_minor INTEGER NOT NULL CHECK (price_minor >= 0),
+    expires_on TEXT,
+    UNIQUE (purchase_id, position)
+);
+
+CREATE TABLE inventory_batch (
+    id TEXT NOT NULL PRIMARY KEY,
+    product_name TEXT NOT NULL,
+    remaining_thousandths INTEGER NOT NULL CHECK (remaining_thousandths >= 0),
+    unit TEXT NOT NULL,
+    expires_on TEXT
+);
+
+insertPurchase:
+INSERT INTO grocery_purchase (id, purchased_on, currency) VALUES (?, ?, ?);
+
+updatePurchase:
+UPDATE grocery_purchase SET purchased_on = ?, currency = ? WHERE id = ?;
+
+insertItem:
+INSERT INTO grocery_purchase_item (
+    id, purchase_id, position, product_name, quantity_thousandths, unit, price_minor, expires_on
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+
+deleteItems:
+DELETE FROM grocery_purchase_item WHERE purchase_id = ?;
+
+deletePurchase:
+DELETE FROM grocery_purchase WHERE id = ?;
+
+selectPurchase:
+SELECT id, purchased_on, currency FROM grocery_purchase WHERE id = ?;
+
+selectAllPurchases:
+SELECT id, purchased_on, currency FROM grocery_purchase ORDER BY purchased_on, id;
+
+selectItems:
+SELECT id, product_name, quantity_thousandths, unit, price_minor, expires_on
+FROM grocery_purchase_item WHERE purchase_id = ? ORDER BY position;
+
+receiptTotals:
+SELECT grocery_purchase.currency, SUM(grocery_purchase_item.price_minor) AS total_minor
+FROM grocery_purchase
+JOIN grocery_purchase_item ON grocery_purchase_item.purchase_id = grocery_purchase.id
+WHERE grocery_purchase.purchased_on BETWEEN :firstDay AND :lastDay
+GROUP BY grocery_purchase.id;
+
+deleteAllPurchases:
+DELETE FROM grocery_purchase;
+
+insertBatch:
+INSERT INTO inventory_batch (id, product_name, remaining_thousandths, unit, expires_on) VALUES (?, ?, ?, ?, ?);
+
+selectBatches:
+SELECT id, product_name, remaining_thousandths, unit, expires_on FROM inventory_batch ORDER BY product_name, id;
+
+selectBatch:
+SELECT id, product_name, remaining_thousandths, unit, expires_on FROM inventory_batch WHERE id = ?;
+
+updateRemaining:
+UPDATE inventory_batch SET remaining_thousandths = ? WHERE id = ?;
+
+deleteAllBatches:
+DELETE FROM inventory_batch;

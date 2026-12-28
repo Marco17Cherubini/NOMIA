@@ -1,0 +1,40 @@
+CREATE TABLE document (
+    id TEXT NOT NULL PRIMARY KEY,
+    name TEXT NOT NULL
+);
+
+-- The encrypted content lives in the file named file_id. Its key exists only in this encrypted database.
+CREATE TABLE document_attachment (
+    document_id TEXT NOT NULL PRIMARY KEY REFERENCES document (id) ON DELETE CASCADE,
+    file_id TEXT NOT NULL UNIQUE,
+    file_key BLOB NOT NULL CHECK (length(file_key) = 32),
+    type TEXT NOT NULL,
+    size_bytes INTEGER NOT NULL CHECK (size_bytes > 0)
+);
+
+insertDocument:
+INSERT INTO document (id, name) VALUES (?, ?);
+
+selectDocuments:
+SELECT document.id, document.name, document_attachment.type, document_attachment.size_bytes
+FROM document LEFT JOIN document_attachment ON document_attachment.document_id = document.id
+ORDER BY document.name, document.id;
+
+deleteDocument:
+DELETE FROM document WHERE id = ?;
+
+deleteAllDocuments:
+DELETE FROM document;
+
+putAttachment:
+INSERT OR REPLACE INTO document_attachment (document_id, file_id, file_key, type, size_bytes)
+VALUES (?, ?, ?, ?, ?);
+
+selectAttachment:
+SELECT file_id, file_key, type, size_bytes FROM document_attachment WHERE document_id = ?;
+
+deleteAttachment:
+DELETE FROM document_attachment WHERE document_id = ?;
+
+selectFileIds:
+SELECT file_id FROM document_attachment;

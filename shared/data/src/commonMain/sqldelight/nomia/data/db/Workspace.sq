@@ -1,0 +1,17 @@
+CREATE TABLE workspace_module (
+    id TEXT NOT NULL PRIMARY KEY,
+    kind TEXT NOT NULL,
+    name TEXT NOT NULL CHECK (length(name) BETWEEN 1 AND 40),
+    position INTEGER NOT NULL UNIQUE CHECK (position BETWEEN 0 AND 9)
+);
+
+CREATE UNIQUE INDEX workspace_module_builtin_kind ON workspace_module (kind) WHERE kind <> 'CUSTOM';
+
+selectModules:
+SELECT id, kind, name FROM workspace_module ORDER BY position;
+
+insertModule:
+INSERT INTO workspace_module (id, kind, name, position) VALUES (?, ?, ?, ?);
+
+deleteModules:
+DELETE FROM workspace_module;
